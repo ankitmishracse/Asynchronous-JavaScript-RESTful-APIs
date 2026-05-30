@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Async JavaScript · REST APIs · Live JSON</p>
+        <h1 id="page-title">Weather Dashboard</h1>
+        <p>
+          Search for any city to fetch live weather through public REST endpoints. The app resolves the city location, requests current conditions, parses nested JSON responses, and renders accurate weather metrics in real time.
+        </p>
+      </div>
+
+      <aside class="search-panel" aria-label="Weather search">
+        <h2>Find current weather</h2>
+        <p>Enter a city name such as London, Tokyo, Lagos, Toronto, or São Paulo.</p>
+        <form class="search-form" id="weather-form">
+          <input id="city-input" name="city" type="search" placeholder="Search by city name" autocomplete="off" required />
+          <button id="search-button" type="submit">Search</button>
+        </form>
+        <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Weather results">
+      <div id="empty-state" class="empty-state">
+        Your live dashboard will appear here after a successful city search.
+      </div>
+
+      <article id="weather-panel" class="weather-panel hidden">
+        <div class="location-block">
+          <h2 id="location-name">—</h2>
+          <p id="location-meta">—</p>
+          <div id="temperature" class="temperature">—°</div>
+          <div id="condition" class="condition">—</div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>Humidity</span>
+            <strong id="humidity">—</strong>
+          </div>
+          <div class="metric">
+            <span>Wind Speed</span>
+            <strong id="wind-speed">—</strong>
+          </div>
+          <div class="metric">
+            <span>Feels Like</span>
+            <strong id="feels-like">—</strong>
+          </div>
+          <div class="metric">
+            <span>Pressure</span>
+            <strong id="pressure">—</strong>
+          </div>
+        </div>
+      </article>
+
+      <article id="details-card" class="details-card hidden">
+        <h3>Parsed nested JSON details</h3>
+        <div id="json-details" class="json-list"></div>
+      </article>
+
+      <article id="forecast-card" class="forecast-card hidden">
+        <h3>Three-day outlook</h3>
+        <div id="forecast-days" class="forecast-days"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
